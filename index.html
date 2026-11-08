@@ -52,11 +52,34 @@
             }
         function drawSmallComp(scale) {
             drawBlock(scale, 60, 370, 100);
-            // мышка  
-            drawRectangle("#808080", 150, 400, 10, 20);
-            drawRectangle("#000000", 151, 400, 3.5, 7.5); 
-            drawRectangle("#000000", 156, 400, 3.5, 7.5);
-            drawEllipse("#000000", 155.1, 405, 0.5, 5); 
+            // мышка
+
+            // оффсеты
+            let leftButtonOffset = 1;
+            let wheelOffset = 0.6;
+
+            let mouseHullX = 150;
+            let mouseHullY = 400;
+            let mouseHullWidth = 10.2;
+            let mouseHullHeight = mouseHullWidth * 2;
+
+            let mouseButtonY = mouseHullY;
+            let mouseButtonWidth = 3.5;
+            let mouseButtonHeight = 7.5;
+            let mouseLeftButtonX = mouseHullX + leftButtonOffset;
+
+            let wheelRadiusX = 0.5
+            let wheelRadiusY = 5
+            let wheelX = mouseLeftButtonX + mouseButtonWidth + wheelOffset;
+            let wheelY = mouseHullY + wheelRadiusY
+            
+            let mouseRightButtonX = wheelX + wheelOffset
+            
+
+            drawRectangle("#808080", mouseHullX, mouseHullY, mouseHullWidth, mouseHullHeight);
+            drawRectangle("#000000", mouseLeftButtonX, mouseButtonY, mouseButtonWidth, mouseButtonHeight); 
+            drawEllipse("#000000", wheelX, wheelY, wheelRadiusX, wheelRadiusY);
+            drawRectangle("#000000", mouseRightButtonX, mouseButtonY, mouseButtonWidth, mouseButtonHeight);
 
             // let color = "#808080";
             // let x = 101;
@@ -216,16 +239,16 @@
             drawKeys(y, height);
             
         }
-        function drawMouse(){
-            // мышка
-            drawRectangle("#808080", 200, 240, 20, 40) 
-            ctx.fillStyle = "#000000";
-            ctx.fillRect(201, 240, 7, 17);
-            ctx.fillStyle = "#000000";
-            ctx.fillRect(211, 240, 7, 17);
-            ctx.ellipse(209.5, 254, 1, 10, 0, 0, 2 * Math.PI);
-            ctx.fill();
-        }
+        // function drawMouse(){
+        //     // мышка
+        //     drawRectangle("#808080", 200, 240, 20, 40) 
+        //     ctx.fillStyle = "#000000";
+        //     ctx.fillRect(201, 240, 7, 17);
+        //     ctx.fillStyle = "#000000";
+        //     ctx.fillRect(211, 240, 7, 17);
+        //     ctx.ellipse(209.5, 254, 1, 10, 0, 0, 2 * Math.PI);
+        //     ctx.fill();
+        // }
         // function drawBlock(){
         //     // блок
         //     // ctx.fillStyle = "#333333";
