@@ -50,36 +50,37 @@
                 ctx.arc(hullX + fanCentreOffsetX * scale, hullY + lowerFanCentreOffsetY * scale, fanRadius * scale, 0, Math.PI * 2, true);
                 ctx.fill();
             }
+            // мышка
+            function drawMouse(scale, x, y) {
+                // оффсеты
+                let leftButtonOffset = 4 * scale;
+                let wheelOffset = 2.4 * scale;
+
+                let mouseHullX = x; //150
+                let mouseHullY = y; //400
+                let mouseHullWidth = 40.8 * scale; // 10.2
+                let mouseHullHeight = mouseHullWidth * 2;
+                
+                let mouseButtonY = mouseHullY;
+                let mouseButtonWidth = 14 * scale;
+                let mouseButtonHeight = 30 * scale;
+                let mouseLeftButtonX = mouseHullX + leftButtonOffset ;
+
+                let wheelRadiusX = 2 * scale;
+                let wheelRadiusY = 20 * scale;
+                let wheelX = mouseLeftButtonX + mouseButtonWidth + wheelOffset;
+                let wheelY = mouseHullY + wheelRadiusY;                
+                let mouseRightButtonX = wheelX + wheelOffset;
+            
+
+                drawRectangle("#808080", mouseHullX, mouseHullY, mouseHullWidth, mouseHullHeight);
+                drawRectangle("#000000", mouseLeftButtonX, mouseButtonY, mouseButtonWidth, mouseButtonHeight); 
+                drawEllipse("#000000", wheelX, wheelY, wheelRadiusX, wheelRadiusY);
+                drawRectangle("#000000", mouseRightButtonX, mouseButtonY, mouseButtonWidth, mouseButtonHeight);
+        }
         function drawSmallComp(scale) {
             drawBlock(scale, 60, 370, 100);
-            // мышка
-
-            // оффсеты
-            let leftButtonOffset = 1;
-            let wheelOffset = 0.6;
-
-            let mouseHullX = 150;
-            let mouseHullY = 400;
-            let mouseHullWidth = 10.2;
-            let mouseHullHeight = mouseHullWidth * 2;
-
-            let mouseButtonY = mouseHullY;
-            let mouseButtonWidth = 3.5;
-            let mouseButtonHeight = 7.5;
-            let mouseLeftButtonX = mouseHullX + leftButtonOffset;
-
-            let wheelRadiusX = 0.5
-            let wheelRadiusY = 5
-            let wheelX = mouseLeftButtonX + mouseButtonWidth + wheelOffset;
-            let wheelY = mouseHullY + wheelRadiusY
-            
-            let mouseRightButtonX = wheelX + wheelOffset
-            
-
-            drawRectangle("#808080", mouseHullX, mouseHullY, mouseHullWidth, mouseHullHeight);
-            drawRectangle("#000000", mouseLeftButtonX, mouseButtonY, mouseButtonWidth, mouseButtonHeight); 
-            drawEllipse("#000000", wheelX, wheelY, wheelRadiusX, wheelRadiusY);
-            drawRectangle("#000000", mouseRightButtonX, mouseButtonY, mouseButtonWidth, mouseButtonHeight);
+            drawMouse(scale, 150, 400);
 
             // let color = "#808080";
             // let x = 101;
