@@ -78,10 +78,11 @@
                 drawEllipse("#000000", wheelX, wheelY, wheelRadiusX, wheelRadiusY);
                 drawRectangle("#000000", mouseRightButtonX, mouseButtonY, mouseButtonWidth, mouseButtonHeight);
         }
+        
         function drawSmallComp(scale) {
             drawBlock(scale, 60, 370, 100);
             drawMouse(scale, 150, 400);
-
+            drawMonitor();
             // let color = "#808080";
             // let x = 101;
             // let y = 410;
@@ -129,15 +130,27 @@
         }
         function drawMonitor(){ 
             // рамка
-            drawRectangle("#000000", 20, 100, 180, 110);
-            // экран       
-            ctx.fillStyle = "#4f4f4f";
-            ctx.fillRect(30, 110, 160, 90);
-            // ножка
-            ctx.fillStyle = "#000000";
-            ctx.fillRect(95, 200, 30, 20);
-            ctx.fillStyle = "#000000";
-            ctx.fillRect(60, 220, 100, 10);
+            let frameX = 20;
+            let frameY = 230;
+            let frameWidth = 180;
+            let frameHeight = 110;
+            let frameThickness = 3;
+            let screenX = frameX + frameThickness;
+            let screenY = frameY + frameThickness;
+            let screenWidth = frameWidth - frameThickness * 2;
+            let screenHeight = frameHeight - frameThickness * 2;
+            let standWidth = frameWidth / 6
+            let standHeight = frameHeight / 8
+            let standX = frameX + frameWidth / 2 - standWidth / 2 
+            let standY = frameY + frameHeight
+            let platformWidth = frameWidth / 1.8
+            let platformHeight = standHeight / 2
+            let platformX = frameX + frameWidth / 2 - platformWidth / 2
+            let platformY = standY + standHeight 
+            drawRectangle("#000000", frameX, frameY, frameWidth, frameHeight);
+            drawRectangle("#4f4f4f", screenX, screenY, screenWidth, screenHeight);
+            drawRectangle("#000000", standX, standY, standWidth, standHeight);
+            drawRectangle("#000000", platformX, platformY, platformWidth, platformHeight);
         }
         function drawKeys(keyboardY, keyboardHeight){
             // как я вижу это на питоне 
